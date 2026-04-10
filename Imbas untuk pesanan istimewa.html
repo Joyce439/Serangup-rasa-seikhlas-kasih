@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almond Delight — Blessing Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c8860a;
+    --gold-light: #f5d88a;
+    --gold-pale: #fdf6e3;
+    --gold-dark: #7a4e08;
+    --gold-mid: #a06020;
+    --cream: #fffaf2;
+    --border: #e8cfa0;
+    --text-main: #3a2a10;
+    --text-muted: #a07840;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    min-height: 100vh;
+    font-family: 'Lato', sans-serif;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 60px;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    width: 100%;
+    background: var(--gold);
+    padding: 32px 20px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before, .header::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .header::before { width: 200px; height: 200px; top: -80px; left: -60px; }
+  .header::after  { width: 160px; height: 160px; bottom: -70px; right: -40px; }
+
+  .cookie-circle {
+    width: 72px; height: 72px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    border: 2.5px solid rgba(255,255,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 14px;
+    position: relative; z-index: 1;
+  }
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #fff8e8;
+    letter-spacing: 2px;
+    position: relative; z-index: 1;
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    margin-top: 5px;
+    position: relative; z-index: 1;
+  }
+
+  /* ORNAMENT LINE */
+  .ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px;
+    padding: 22px 20px 0;
+    width: 100%;
+    max-width: 480px;
+  }
+  .orn-line { flex: 1; height: 1px; background: var(--border); }
+  .orn-diamond {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* OCCASION SELECTOR */
+  .section { width: 100%; max-width: 480px; padding: 0 20px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin: 20px 0 10px;
+  }
+
+  .occ-row {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .occ-btn {
+    padding: 7px 14px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--gold-mid);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    transition: all 0.2s;
+  }
+  .occ-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
+  .occ-btn.active {
+    background: var(--gold);
+    color: #fff8e8;
+    border-color: var(--gold);
+    font-weight: 400;
+  }
+
+  /* VIEW TOGGLE */
+  .toggle-row { display: flex; gap: 8px; }
+  .toggle-btn {
+    flex: 1; padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--gold-mid);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    transition: all 0.2s;
+  }
+  .toggle-btn.active {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+    color: var(--gold-dark);
+    font-weight: 400;
+  }
+
+  /* LANG TABS */
+  .lang-row { display: flex; gap: 8px; }
+  .lang-btn {
+    flex: 1; padding: 8px 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--gold-mid);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .lang-btn.active {
+    background: var(--gold-light);
+    border-color: var(--gold);
+    color: var(--gold-dark);
+    font-weight: 400;
+  }
+
+  /* BLESSING CARD */
+  .card-wrap {
+    width: 100%; max-width: 480px;
+    padding: 0 20px;
+    margin-top: 16px;
+  }
+
+  .blessing-card {
+    background: #fffdf7;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px 24px 26px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.4s ease;
+  }
+  .blessing-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-deco-tl, .card-deco-br {
+    position: absolute;
+    font-size: 60px;
+    opacity: 0.05;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .card-deco-tl { top: 6px; left: 10px; }
+  .card-deco-br { bottom: 6px; right: 10px; transform: rotate(180deg); }
+
+  .card-occ-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold-dark);
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+  .card-title.zh-title {
+    font-family: 'Noto Serif SC', 'Playfair Display', serif;
+  }
+  .card-divider {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin: 0 auto 14px;
+    width: 120px;
+  }
+  .card-divider span { flex: 1; height: 1px; background: var(--border); }
+  .card-divider i {
+    width: 5px; height: 5px;
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .card-msg {
+    font-size: 15px;
+    color: var(--gold-mid);
+    line-height: 1.9;
+    white-space: pre-line;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+  }
+  .card-msg.zh-msg {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+  }
+  .card-footer {
+    margin-top: 18px;
+    font-size: 11px;
+    color: #c8a050;
+    letter-spacing: 1.5px;
+    font-style: italic;
+  }
+
+  /* ALL 3 LANGS VIEW */
+  .all-langs { display: flex; flex-direction: column; gap: 12px; }
+  .lang-block {
+    background: #fffdf7;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+  }
+  .lang-block-label {
+    font-size: 10px; letter-spacing: 2px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .lang-block-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--gold-dark); margin-bottom: 6px;
+  }
+  .lang-block-title.zh { font-family: 'Noto Serif SC', serif; }
+  .lang-block-msg {
+    font-size: 13px; color: var(--gold-mid); line-height: 1.7;
+    white-space: pre-line; font-weight: 300;
+  }
+  .lang-block-msg.zh { font-family: 'Noto Serif SC', serif; font-size: 12px; }
+
+  /* FOOTER */
+  .page-footer {
+    margin-top: 36px;
+    text-align: center;
+    font-size: 11px;
+    color: #c8a878;
+    letter-spacing: 1px;
+  }
+  .page-footer .dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+  .page-footer .dots span {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--gold-light);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="cookie-circle">🍪</div>
+  <div class="brand">Almond Delight</div>
+  <div class="brand-sub">杏仁酥 &nbsp;·&nbsp; Kuih Badam</div>
+</div>
+
+<div class="ornament">
+  <div class="orn-line"></div>
+  <div class="orn-diamond"></div>
+  <div class="orn-line"></div>
+</div>
+
+<div class="section">
+  <div class="section-label">场合 / Occasion / Majlis</div>
+  <div class="occ-row" id="occ-row"></div>
+</div>
+
+<div class="section">
+  <div class="section-label">显示方式 / View</div>
+  <div class="toggle-row">
+    <button class="toggle-btn active" onclick="setView('single',this)">单语 / Single language</button>
+    <button class="toggle-btn" onclick="setView('all',this)">3语全显 / Show all 3 languages</button>
+  </div>
+</div>
+
+<div class="section" id="lang-section">
+  <div class="section-label">语言 / Language / Bahasa</div>
+  <div class="lang-row" id="lang-row"></div>
+</div>
+
+<div class="card-wrap">
+  <div id="single-view">
+    <div class="blessing-card" id="blessing-card">
+      <div class="card-deco-tl">"</div>
+      <div class="card-deco-br">"</div>
+      <div class="card-occ-label" id="b-occ"></div>
+      <div class="card-title" id="b-title"></div>
+      <div class="card-divider"><span></span><i></i><span></span></div>
+      <div class="card-msg" id="b-msg"></div>
+      <div class="card-footer">— with love, Almond Delight ♡</div>
+    </div>
+  </div>
+  <div id="all-view" style="display:none;" class="all-langs" id="all-langs"></div>
+</div>
+
+<div class="page-footer">
+  <div>Handcrafted with love &nbsp;·&nbsp; 用心制作 &nbsp;·&nbsp; Dibuat dengan kasih sayang</div>
+  <div class="dots"><span></span><span></span><span></span></div>
+</div>
+
+<script>
+const data = {
+  birthday: {
+    label: { zh: '🎂 生日', en: '🎂 Birthday', ms: '🎂 Hari Jadi' },
+    occ: '生日 · Birthday · Hari Jadi',
+    zh: { title: '生日快乐', msg: '愿你岁岁平安，年年有今日，\n甜如杏仁酥，幸福满心间。', isZh: true },
+    en: { title: 'Happy Birthday', msg: 'May your day be as sweet and delightful\nas every bite of our almond cookies.\nWishing you joy, health and happiness.' },
+    ms: { title: 'Selamat Hari Jadi', msg: 'Semoga hari istimewa anda dipenuhi\nkemanisan dan kegembiraan yang abadi.\nSemoga impian anda menjadi kenyataan.' }
+  },
+  newyear: {
+    label: { zh: '🎉 新年', en: '🎉 New Year', ms: '🎉 Tahun Baru' },
+    occ: '新年 · New Year · Tahun Baru',
+    zh: { title: '新年快乐', msg: '万事如意，心想事成，\n金玉满堂，福寿双全。\n愿新的一年幸福美满！', isZh: true },
+    en: { title: 'Happy New Year', msg: 'Wishing you a golden year ahead,\nfilled with joy, health and prosperity.\nMay every dream you hold come true.' },
+    ms: { title: 'Selamat Tahun Baru', msg: 'Semoga tahun baru membawa rezeki,\nkesihatan dan kebahagiaan berlimpah.\nSemoga segala impian anda tercapai.' }
+  },
+  cny: {
+    label: { zh: '🧧 农历新年', en: '🧧 Chinese New Year', ms: '🧧 Tahun Baru Cina' },
+    occ: '农历新年 · Chinese New Year · Tahun Baru Cina',
+    zh: { title: '恭喜发财', msg: '龙马精神迎新岁，\n金玉满堂庆佳节，\n祝君万事皆如意！', isZh: true },
+    en: { title: 'Gong Xi Fa Cai', msg: 'May the new lunar year bring you\nwealth, health and endless blessings.\nWishing you prosperity and happiness!' },
+    ms: { title: 'Gong Xi Fa Cai', msg: 'Semoga tahun baru Cina membawa\nkemakmuran dan kebahagiaan kepada anda\nserta seluruh keluarga tercinta.' }
+  },
+  eid: {
+    label: { zh: '🌙 开斋节', en: '🌙 Eid Mubarak', ms: '🌙 Hari Raya' },
+    occ: '开斋节 · Eid Mubarak · Hari Raya',
+    zh: { title: '开斋节快乐', msg: '愿此佳节带来喜乐平安，\n祝您与家人幸福团圆，\n岁岁平安，万事如意。', isZh: true },
+    en: { title: 'Eid Mubarak', msg: 'May the blessings of this joyful occasion\nbring peace and happiness to you and your family.\nMaaf zahir dan batin.' },
+    ms: { title: 'Selamat Hari Raya', msg: 'Maaf zahir dan batin.\nSemoga Hari Raya membawa kebahagiaan,\nkeberkatan dan kasih sayang yang abadi.' }
+  },
+  wedding: {
+    label: { zh: '💍 婚礼', en: '💍 Wedding', ms: '💍 Perkahwinan' },
+    occ: '婚礼 · Wedding · Perkahwinan',
+    zh: { title: '百年好合', msg: '愿你们相亲相爱，\n携手共度每一天，\n甜蜜如杏仁，长相守。', isZh: true },
+    en: { title: 'Congratulations', msg: 'May your union be as rich and timeless\nas the finest almond, forever together.\nWishing you a lifetime of happiness.' },
+    ms: { title: 'Tahniah', msg: 'Semoga ikatan cinta kalian kekal abadi,\npenuh kasih sayang dan kebahagiaan.\nSelamat menempuh alam perkahwinan.' }
+  },
+  baby: {
+    label: { zh: '🍼 添丁', en: '🍼 New Baby', ms: '🍼 Kelahiran Bayi' },
+    occ: '添丁之喜 · New Baby · Kelahiran Bayi',
+    zh: { title: '恭喜添丁', msg: '宝贝降临，喜气盈门，\n愿小宝宝健康成长，\n笑声常伴，平安一生。', isZh: true },
+    en: { title: 'Welcome, Little One', msg: 'A precious new life has arrived,\nbringing joy and sweetness to your home.\nMay your little one grow strong and happy.' },
+    ms: { title: 'Tahniah Atas Kelahiran', msg: 'Selamat datang ke dunia, si comel!\nSemoga bayi anda membesar dengan sihat,\nceria dan penuh kasih sayang.' }
+  }
+};
+
+const occasions = ['birthday','newyear','cny','eid','wedding','baby'];
+const langs = ['zh','en','ms'];
+const langNames = { zh: '中文', en: 'English', ms: 'Bahasa' };
+
+let curOcc = 'birthday';
+let curLang = 'zh';
+let curView = 'single';
+
+function renderOcc() {
+  const row = document.getElementById('occ-row');
+  row.innerHTML = '';
+  occasions.forEach(k => {
+    const btn = document.createElement('button');
+    btn.className = 'occ-btn' + (k === curOcc ? ' active' : '');
+    btn.textContent = data[k].label[curLang];
+    btn.onclick = () => { curOcc = k; renderAll(); };
+    row.appendChild(btn);
+  });
+}
+
+function renderLang() {
+  const row = document.getElementById('lang-row');
+  row.innerHTML = '';
+  langs.forEach(l => {
+    const btn = document.createElement('button');
+    btn.className = 'lang-btn' + (l === curLang ? ' active' : '');
+    btn.textContent = langNames[l];
+    btn.onclick = () => { curLang = l; renderAll(); };
+    row.appendChild(btn);
+  });
+}
+
+function renderSingle() {
+  const d = data[curOcc];
+  const entry = d[curLang];
+  document.getElementById('b-occ').textContent = d.occ;
+  const titleEl = document.getElementById('b-title');
+  titleEl.textContent = entry.title;
+  titleEl.className = 'card-title' + (entry.isZh ? ' zh-title' : '');
+  const msgEl = document.getElementById('b-msg');
+  msgEl.textContent = entry.msg;
+  msgEl.className = 'card-msg' + (entry.isZh ? ' zh-msg' : '');
+}
+
+function renderAllLangs() {
+  const wrap = document.getElementById('all-langs');
+  wrap.innerHTML = '';
+  const d = data[curOcc];
+  langs.forEach(l => {
+    const e = d[l];
+    const block = document.createElement('div');
+    block.className = 'lang-block';
+    block.innerHTML = `
+      <div class="lang-block-label">${langNames[l]}</div>
+      <div class="lang-block-title${e.isZh?' zh':''}">${e.title}</div>
+      <div class="lang-block-msg${e.isZh?' zh':''}">${e.msg}</div>`;
+    wrap.appendChild(block);
+  });
+}
+
+function setView(v, el) {
+  curView = v;
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('single-view').style.display = v === 'single' ? 'block' : 'none';
+  document.getElementById('all-langs').style.display = v === 'all' ? 'flex' : 'none';
+  document.getElementById('lang-section').style.display = v === 'single' ? 'block' : 'none';
+}
+
+function renderAll() {
+  renderOcc();
+  renderLang();
+  renderSingle();
+  renderAllLangs();
+}
+
+renderAll();
+</script>
+</body>
+</html>
